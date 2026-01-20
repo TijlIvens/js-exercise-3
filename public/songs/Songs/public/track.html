@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="reset.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Track Details</title>
+  </head>
+  <body>
+    <div class="header">
+      <h1>MusicDB</h1>
+      <button class="headerGoBack" id="goBackButton">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+    </div>
+    <div class="content">
+      <div id="trackDetailBox" class="artistDetailBox">
+        <div class="artistDetailImages">
+          <img id="image" class="artistDetailImage" />
+        </div>
+        <div class="artistDetailContent">
+          <div class="artistDetailHeader">
+            <h1 id="trackName"></h1>
+            <button class="likeButton" id="trackLikeButton">
+              <i class="fa-regular fa-heart" id="trackLikeIcon"></i>
+            </button>
+          </div>
+          <p class="artistDetailGenre">
+            <span id="trackArtist"></span> &bull; <span id="trackAlbum"></span>
+          </p>
+          <p id="trackDesc" class="artistDetailBio"></p>
+
+          <div class="trackMeta">
+            <p><strong>Genre:</strong> <span id="trackGenre"></span></p>
+            <p><strong>Duration:</strong> <span id="trackDuration"></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://kit.fontawesome.com/f67469f908.js"
+      crossorigin="anonymous"
+    ></script>
+    <script type="text/javascript" src="track.js"></script>
+    <script type="text/javascript" src="buttonRipple.js"></script>
+  </body>
+</html>

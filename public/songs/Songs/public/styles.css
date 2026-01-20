@@ -1,0 +1,372 @@
+:root {
+  --background: #121212;
+  --surface: #1e1e1e;
+  --surface-hover: #2c2c2c;
+  --primary: #bb86fc;
+  --primary-variant: #3700b3;
+  --secondary: #03dac6;
+  --text-main: #ffffff;
+  --text-secondary: #b3b3b3;
+  --error: #cf6679;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-main);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 30, 30, 0.8) 0%,
+    rgba(18, 18, 18, 0) 100%
+  );
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.header h1 {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 2.5rem;
+  letter-spacing: -0.05em;
+  text-shadow: 0 0 20px rgba(187, 134, 252, 0.3);
+}
+
+.content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.filterSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.formInput {
+  display: flex;
+  gap: 0.5rem;
+  background-color: var(--surface);
+  padding: 0.5rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.3s ease;
+  width: 100%;
+  width: 100%;
+  max-width: 600px;
+}
+
+.formInput:focus-within {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+select {
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  padding: 0.8rem;
+  outline: none;
+  font-size: 1rem;
+  cursor: pointer;
+  border-right: 1px solid var(--surface-hover);
+}
+
+select option {
+  background-color: var(--surface);
+  color: var(--text-main);
+}
+
+input {
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  padding: 0.8rem 1.2rem;
+  flex: 1;
+  outline: none;
+  font-size: 1rem;
+}
+
+button {
+  background-color: var(--primary);
+  color: var(--background);
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+span.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 600ms linear;
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.listBox {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2rem;
+  padding-bottom: 2rem;
+}
+
+.singleResult {
+  grid-template-columns: minmax(300px, 400px);
+  justify-content: center;
+}
+
+.cta-message {
+  text-align: center;
+  margin-top: 4rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cta-message h2 {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.artistBox {
+  background-color: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.artistBox:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.artistBox img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.artistBox:hover img {
+  transform: scale(1.05);
+}
+
+.artistInfo {
+  padding: 1rem;
+}
+
+.artistInfo p {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+
+.subMessage {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.headerGoBack {
+  position: absolute;
+  left: 2rem;
+  top: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  padding: 0.8rem;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artistDetailBox {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 3rem;
+  background-color: var(--surface);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 900px) {
+  .artistDetailBox {
+    grid-template-columns: 1fr;
+  }
+}
+
+.artistDetailImage {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.artistDetailContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.artistDetailHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.artistDetailHeader h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #fff, #bbb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.artistDetailGenre {
+  color: var(--secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+}
+
+.artistDetailBio {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-height: 150px;
+  overflow-y: auto;
+  padding-right: 1rem;
+}
+
+.artistDetailBio::-webkit-scrollbar {
+  width: 6px;
+}
+.artistDetailBio::-webkit-scrollbar-thumb {
+  background-color: var(--surface-hover);
+  border-radius: 3px;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--surface-hover);
+  padding-bottom: 0.5rem;
+}
+
+.albumList,
+.trackList {
+  display: grid;
+  gap: 1rem;
+}
+
+.albumList {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+.albumItem {
+  background: var(--background);
+  padding: 0.8rem;
+  border-radius: 8px;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.albumItem:hover {
+  background: var(--surface-hover);
+}
+
+.albumItem img {
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.trackList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.trackItem {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem;
+  background-color: var(--background);
+  border-radius: 8px;
+  justify-content: space-between;
+}
+
+.trackItem:hover {
+  background-color: var(--surface-hover);
+}
+
+.likeButton {
+  background: none;
+  color: var(--text-secondary);
+  padding: 0.5rem;
+}
+.likeButton:hover {
+  color: var(--error);
+  transform: scale(1.1);
+}
+.likeButton i.fa-solid {
+  color: var(--error);
+}
+
+.noResults {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-top: 3rem;
+  font-size: 1.2rem;
+  grid-column: 1 / -1;
+}

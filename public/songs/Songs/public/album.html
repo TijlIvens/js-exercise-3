@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="reset.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Album Details</title>
+  </head>
+  <body>
+    <div class="header">
+      <h1>MusicDB</h1>
+      <button class="headerGoBack" id="goBackButton">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+    </div>
+    <div class="content">
+      <div id="albumDetailBox" class="artistDetailBox">
+        <div class="artistDetailImages">
+          <img id="image" class="artistDetailImage" />
+        </div>
+        <div class="artistDetailContent">
+          <div class="artistDetailHeader">
+            <h1 id="albumName"></h1>
+            <button class="likeButton" id="albumLikeButton">
+              <i class="fa-regular fa-heart" id="albumLikeIcon"></i>
+            </button>
+          </div>
+          <p class="artistDetailGenre" id="albumArtist"></p>
+          <p id="albumDesc" class="artistDetailBio"></p>
+
+          <div>
+            <h2 class="sectionTitle">Tracks</h2>
+            <div class="trackList" id="trackList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://kit.fontawesome.com/f67469f908.js"
+      crossorigin="anonymous"
+    ></script>
+    <script type="text/javascript" src="album.js"></script>
+    <script type="text/javascript" src="buttonRipple.js"></script>
+  </body>
+</html>

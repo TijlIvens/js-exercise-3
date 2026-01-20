@@ -684,3 +684,114 @@ product.pricePerUnit * product.amount * amountInBasket
 - When the clear button is clicked localStorage should be cleared and the `updateUI` function called again
 
 [Solution](/store/part8.js)
+
+---
+
+# Exercise: Songs
+
+- Open the [start project](/songs/SetupSongs.zip)
+- Run `npm install` in the root of the project
+- Run `npm run start` in the root of the project to spin up the server
+- The html, css is already written for this project
+- Complete the index.js and artist.js files to create a functioning app
+
+---
+
+# Overview of the app
+
+- Search for an artist
+- Show artist details
+- Show top albums and tracks
+- Like artists, saved in local storage
+
+---
+
+# Songs: Part 1, Search Artist
+
+- Create a function `searchArtist` that is called when the search button is clicked
+- Fetch the artist data from the API: `https://www.theaudiodb.com/api/v1/json/2/search.php?s={query}`
+- Create a function `addArtistToDOM` that creates the HTML for an artist and adds it to the list
+- The HTML for one artist should look like:
+```html
+<a href="/artist.html?artistId=112024">
+  <div class="artistBox">
+    <img src="https://www.theaudiodb.com/images/media/artist/thumb/uxrqxy1347913147.jpg" alt="Coldplay">
+    <div class="artistInfo">
+      <p>Coldplay</p>
+    </div>
+  </div>
+</a>
+```
+
+[Solution](/songs/part1.js)
+
+---
+
+# Songs: Part 2, Artist Details & Albums
+
+- In `artist.js`, `get` the `artistId` from the URL
+- Fetch artist details: `https://www.theaudiodb.com/api/v1/json/2/artist.php?i={id}`
+- Show name, genre, bio, and image on the page
+- Fetch albums: `https://www.theaudiodb.com/api/v1/json/2/album.php?i={id}`
+- Show the top 8 albums in the `albumList` div. Structure:
+```html
+<div class="albumItem">
+  <img src="...">
+  <p>Album Name</p>
+</div>
+```
+
+[Solution](/songs/part2.js)
+
+---
+
+# Songs: Part 3, Top Tracks
+
+- Use the artist name from the artist details to fetch top tracks
+- API: `https://www.theaudiodb.com/api/v1/json/2/track-top10.php?s={artistName}`
+- Show the tracks in the `trackList` div. Structure:
+```html
+<div class="trackItem">
+  <p>1. Track Name</p>
+</div>
+```
+
+[Solution](/songs/part3.js)
+
+---
+
+# Songs: Part 4, Like Artist
+
+- Implement the like button functionality
+- Save liked artist IDs in `localStorage` under key `likedArtists`
+- Update the heart icon class: `fa-solid` (liked) vs `fa-regular` (unliked)
+- Toggle the state when clicked
+
+[Solution](/songs/part4.js)
+
+---
+
+# Songs: Part 5, Expanded Search
+
+- Add a `<select>` element to `index.html` to choose between Artist and Album.
+- Update `index.js` to handle the search type:
+  - Artist: `search.php?s={query}`
+  - Album: `searchalbum.php?a={query}`
+- Create a reusable `createCard` function to display results differently based on type.
+- Create `album.html` and `track.html` for detail views.
+
+[Solution](/songs/part5.js)
+
+---
+
+# Songs: Part 6, Album & Track Details
+
+- Implement `album.js`:
+  - Fetch album info: `album.php?m={id}`
+  - Fetch tracks: `track.php?m={id}`
+- Implement `track.js`:
+  - Fetch track info: `track.php?h={id}`
+  - Format duration from ms to m:s.
+- Add back buttons to all detail pages.
+
+[Solution](/songs/part6.js)
