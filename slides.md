@@ -687,7 +687,154 @@ product.pricePerUnit * product.amount * amountInBasket
 
 ---
 
-# Exercise: Songs
+# Exercise: Songs (Final Project)
+
+## Overview
+In this final exercise, you will build a complete **Music Database Application**.
+You will work with **TheAudioDB API** to search for music, browse details, and save your favorites.
+
+**Project Structure**:
+- `public/songs/start`: Your working directory.
+- `public/songs/Songs`: The finished reference project (if you get stuck).
+
+**Key Features to Build**:
+1.  **Smart Search**: Search for Artists, Albums, or specific Tracks.
+2.  **Detail Pages**: create `artist.html`, `album.html`, and `track.html`.
+3.  **Cross-Linking**: Click an artist to see their albums -> click an album to see tracks -> click a track to see details.
+4.  **Likes**: Save your favorite artists/albums/tracks using `localStorage`.
+
+**API Key**: Use the test key `"2"`.
+
+---
+
+# Part 1: Smart Search (Logic)
+
+**Goal**: Implement `searchMusic()` in `index.js` to handle different search types.
+
+**Steps**:
+1.  **Select Elements**: Get the `<select id="searchType">`, `<input id="input">`, and `<button id="searchButton">`.
+2.  **Listen for Events**: Add click listener to the button and 'Enter' key listener to the input.
+3.  **Determine API URL**:
+    - **Artist**: `https://www.theaudiodb.com/api/v1/json/2/search.php?s={query}`
+    - **Album**: `https://www.theaudiodb.com/api/v1/json/2/searchalbum.php?s={query}` (Search by Artist Name)
+    - **Track**:
+        - *Advanced*: Check if query contains `" - "` (e.g. "Adele - Hello").
+        - If yes: Split it! `searchtrack.php?s={artist}&t={track}`.
+        - If no: `searchtrack.php?t={query}`.
+4.  **Fetch & Parsing**:
+    - Fetch the URL.
+    - **Critical**: usage `res.json()` can fail if the API returns empty text. Use `res.text()` first, check if empty, then `JSON.parse()`.
+5.  **Pass to UI**: Call a function `onResponse(data, type)` with the results.
+
+[Solution Part 1](/songs/part1.js)
+
+---
+
+# Part 2: Displaying Results (UI)
+
+**Goal**: Render the search results in `index.js`.
+
+**Steps**:
+1.  **Clear List**: `list.innerHTML = ""`
+2.  **Handle No Results**: If the array is empty, show a "No results found" message.
+3.  **Create Cards**: Loop through the items and create HTML.
+    - **Artist**: Show `strArtist`, `strArtistThumb`, `strGenre`. Link to `/artist.html?artistId={idArtist}`.
+    - **Album**: Show `strAlbum`, `strAlbumThumb`, `strArtist`. Link to `/album.html?albumId={idAlbum}`.
+    - **Track**: Show `strTrack`, `strTrackThumb` (fallback to `strAlbumThumb`), and `strArtist - strAlbum`. Link to `/track.html?trackId={idTrack}`.
+4.  **Single Result**: If `items.length === 1`, add the class `singleResult` to the list container for better styling.
+
+**HTML Structure for a Card**:
+```html
+<a href="...">
+  <div class="artistBox">
+    <img src="..." alt="...">
+    <div class="artistInfo">
+      <p class="name">Title</p>
+      <p class="sub">Subtitle (Genre/Artist)</p>
+    </div>
+  </div>
+</a>
+```
+
+[Solution Part 5](/songs/part5.js)
+
+---
+
+# Part 3: Artist Detail Page
+
+**Goal**: Build `artist.js` to show specific artist info.
+
+**Steps**:
+1.  **Get ID**: Read `?artistId=...` from `window.location.search`.
+2.  **Fetch Details**: `https://www.theaudiodb.com/api/v1/json/2/artist.php?i={id}`.
+    - Populate `artistName`, `artistGenre`, `artistBio`, `headerImage`.
+3.  **Fetch Top Albums**: `https://www.theaudiodb.com/api/v1/json/2/album.php?i={id}`.
+    - Loop through the first 8 albums.
+    - Create links: `<a href="/album.html?albumId={idAlbum}">...</a>`.
+4.  **Fetch Top Tracks**: `https://www.theaudiodb.com/api/v1/json/2/track-top10.php?s={artistName}`.
+    - **Note**: This API needs the *Name*, not ID. Use the name from step 2.
+    - List tracks with links to `/track.html?trackId={idTrack}`.
+
+[Solution Part 2](/songs/part2.js) & [Part 3](/songs/part3.js)
+
+---
+
+# Part 4: Album Detail Page
+
+**Goal**: Build `album.js` to show the tracklist.
+
+**Steps**:
+1.  **Get ID**: Read `?albumId=...`.
+2.  **Fetch Album**: `https://www.theaudiodb.com/api/v1/json/2/album.php?m={id}`.
+    - Show artwork and description.
+    - **Cross-Link**: Make the Artist Name a link to `artist.html?artistId={idArtist}`.
+3.  **Fetch Tracks**: `https://www.theaudiodb.com/api/v1/json/2/track.php?m={id}`.
+    - Loop through *all* tracks.
+    - format: `1. Track Name`.
+    - Make each track clickable: `track.html?trackId={idTrack}`.
+
+[Solution Part 6](/songs/part6.js)
+
+---
+
+# Part 5: Track Detail & Fallbacks
+
+**Goal**: Build `track.js` and handle missing images.
+
+**Steps**:
+1.  **Get ID**: Read `?trackId=...`.
+2.  **Fetch Track**: `https://www.theaudiodb.com/api/v1/json/2/track.php?h={id}`.
+3.  **The Image Problem**:
+    - Tracks often have null `strTrackThumb`.
+    - **Logic**: If `strTrackThumb` is missing, fetch the *Album* using `idAlbum`.
+    - Use `albumData.strAlbumThumb` as the fallback image.
+4.  **Cross-Links**:
+    - Link Artist Name -> `artist.html`.
+    - Link Album Name -> `album.html`.
+
+[Solution Part 6](/songs/part6.js)
+
+---
+
+# Part 6: "Like" Functionality
+
+**Goal**: Save favorites using LocalStorage.
+
+**Steps**:
+1.  **HTML**: Add a `<button id="likeButton"><i class="fa-regular fa-heart"></i></button>` to your pages.
+2.  **Load State**:
+    - On page load, read `JSON.parse(localStorage.getItem('likedArtists'))`.
+    - If current ID is in the array, set icon to `fa-solid` (filled).
+3.  **Toggle State**:
+    - On click, check if ID is in array.
+    - If yes: Remove it.
+    - If no: Push it.
+    - Save back: `localStorage.setItem(...)`.
+    - Update icon class.
+
+**Apply this to**: Artist, Album, and Track pages (use different keys like `likedAlbums`, `likedTracks`).
+
+[Solution Part 4](/songs/part4.js)
 
 - Open the [start project](/songs/SetupSongs.zip)
 - Run `npm install` in the root of the project
