@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Character Detail</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <div class="detail-header">
+    <button id="backButton"><i class="fa-solid fa-arrow-left"></i> Back</button>
+    <h2 id="charNameHeader">Loading...</h2>
+  </div>
+  <main style="padding: 2rem;">
+    <div class="detail-container">
+      <img id="charImage" class="detail-img" src="" alt="">
+      <div class="detail-info">
+        <button id="bookmarkButton" style="float:right;"><i id="bookmarkIcon" class="fa-regular fa-bookmark"></i> Bookmark</button>
+        
+        <div class="label">Status & Species</div>
+        <div class="value"><span id="charStatusIcon" class="status"></span><span id="charStatus"></span> - <span id="charSpecies"></span></div>
+        
+        <div class="label">Last known location:</div>
+        <div class="value" id="charLocation"></div>
+        
+        <div class="label">Origin:</div>
+        <div class="value" id="charOrigin"></div>
+        
+        <div class="label">Number of Episodes:</div>
+        <div class="value" id="charEpisodesCount"></div>
+      </div>
+    </div>
+  </main>
+  <script src="character.js"></script>
+</body>
+</html>

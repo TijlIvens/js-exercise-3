@@ -942,3 +942,151 @@ You will work with **TheAudioDB API** to search for music, browse details, and s
 - Add back buttons to all detail pages.
 
 [Solution](/songs/part6.js)
+---
+
+# Exercise: Recipes
+
+- Open the [start project](/recipes/SetupRecipes.zip)
+- Run `npm install` in the root of the project
+- Run `npm run start` in the root of the project to spin up the server
+- The html, css is already written for this project
+- Complete the index.js and recipe.js files to create a functioning app
+
+---
+
+# Overview of the app
+
+- Search for recipes and meals
+- Show details of a recipe, including ingredients and instructions
+- Like recipes and save them to local storage
+- View your favorite recipes
+
+---
+
+# Recipes: Part 1, Search Recipes
+
+- Create a function to fetch recipes from the API when the search button is clicked
+- API: `https://www.themealdb.com/api/json/v1/1/search.php?s={query}`
+- Create the HTML to show the recipes in the `list` element
+- Link each recipe to `/recipe.html?recipeId={idMeal}`
+- The HTML structure should look like this:
+```html
+<a href="/recipe.html?recipeId=52772">
+    <div class="recipeBox">
+        <img src="..." alt="...">
+        <div class="recipeInfo">
+            <h3>Teriyaki Chicken Casserole</h3>
+        </div>
+    </div>
+</a>
+```
+
+[Solution](/recipes/part1.js)
+
+---
+
+# Recipes: Part 2, Like Recipes
+
+- Add a like button to each recipe card
+- Toggle a heart icon class between `fa-solid` (liked) and `fa-regular` (unliked)
+- Add a click event listener that updates the `likedRecipes` array in `localStorage`
+- Use `e.preventDefault()` to stop the browser from following the link when clicking the button
+
+[Solution](/recipes/part2.js)
+
+---
+
+# Recipes: Part 3, Show Favorites
+
+- Implement the "Show Favorites" logic when you click the `toggleFavorites` button
+- Read the array of liked ID's from `localStorage`
+- Fetch the details for each favorite recipe: `https://www.themealdb.com/api/json/v1/1/lookup.php?i={id}`
+- If you click "Show Favorites" again, revert back to the normal search results
+
+[Solution](/recipes/part3.js)
+
+---
+
+# Recipes: Part 4, Recipe Detail
+
+- In `recipe.js`, get the `recipeId` from the URL search parameters
+- Fetch the recipe data: `https://www.themealdb.com/api/json/v1/1/lookup.php?i={id}`
+- Populate the interface using elements `recipeTitle`, `recipeImage`, `recipeCategory`, and `recipeInstructions` 
+- Render the ingredients list dynamically. The API gives you up to 20 numbered keys `strIngredient1` to `strIngredient20`
+- Check if an ingredient exists and is not empty before appending it!
+
+[Solution](/recipes/part4.js)
+
+---
+  
+# Exercise: Rick and Morty
+
+- Open the [start project](/rickmorty/SetupRickMorty.zip)
+- Run `npm install` in the root of the project
+- Run `npm run start` in the root of the project to spin up the server
+- The html, css is already written for this project
+- Complete the index.js and character.js files to create a functioning app
+
+---
+
+# Overview of the app
+
+- Browse the massive list of Rick and Morty characters
+- Search for a character by name
+- View character statistics, locations, and episode count
+- Bookmark your favorite characters using local storage
+
+---
+
+# Rick and Morty: Part 1, Fetch Characters
+
+- When the app starts, fetch the first page of characters from the Rick and Morty API
+- API: `https://rickandmortyapi.com/api/character/?page={page}`
+- Display characters using the following structure:
+```html
+<div class="charBox">
+    <a href="/character.html?id={id}">
+        <img src="..." alt="...">
+        <div class="charInfo">
+            <h3>Rick Sanchez</h3>
+            <p><span class="status Alive"></span>Alive - Human</p>
+        </div>
+    </a>
+</div>
+```
+- Implement the "Next" and "Previous" buttons using the pagination data contained within the API response (`info.next` / `info.prev`).
+
+[Solution](/rickmorty/part1.js)
+
+---
+
+# Rick and Morty: Part 2, Fast Search
+
+- Add an event listener to the search button
+- Fetch characters matching the search input: `https://rickandmortyapi.com/api/character/?name={query}`
+- Output the filtered characters to the DOM
+- Hide the pagination controls when a search is active to keep things simple
+
+[Solution](/rickmorty/part2.js)
+
+---
+
+# Rick and Morty: Part 3, Bookmark Selection
+
+- Add a bookmark button absolute-positioned inside each character card.
+- Store bookmarked character IDs in `localStorage` under `bookmarkedChars`
+- Toggle the `fa-solid fa-bookmark` and `fa-regular fa-bookmark` classes according to state.
+- Create a feature to list *only bookmarks* by passing a comma-separated list to the API endpoint: `https://rickandmortyapi.com/api/character/1,183`
+
+[Solution](/rickmorty/part3.js)
+
+---
+
+# Rick and Morty: Part 4, Character Identity Details
+
+- In `character.js`, read the character `id` from the URL parameters
+- Fetch the details: `https://rickandmortyapi.com/api/character/{id}`
+- Populate the `charNameHeader`, `charImage`, `charStatus`, `charSpecies`, `charLocation` and `charOrigin` elements
+- Calculate and display the total number of episodes the character has appeared in by checking the length of the `episode` array
+
+[Solution](/rickmorty/part4.js)

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recipe Detail</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <button id="backButton"><i class="fa-solid fa-arrow-left"></i> Back</button>
+    <h1 id="recipeTitle">Loading...</h1>
+  </header>
+  <main>
+    <div class="recipe-detail">
+      <img id="recipeImage" src="" alt="">
+      <div class="detail-content">
+        <div class="actions">
+          <button id="likeButton"><i id="heartIcon" class="fa-regular fa-heart"></i> Like</button>
+        </div>
+        <p class="tags" id="recipeCategory"></p>
+        <div class="ingredients">
+          <h3>Ingredients</h3>
+          <ul id="ingredientsList"></ul>
+        </div>
+        <div class="instructions">
+          <h3>Instructions</h3>
+          <p id="recipeInstructions"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="recipe.js"></script>
+</body>
+</html>

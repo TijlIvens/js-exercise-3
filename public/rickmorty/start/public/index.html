@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rick and Morty Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <h1>Rick & Morty</h1>
+  </header>
+  <main>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search characters...">
+      <button id="searchButton"><i class="fa-solid fa-search"></i> Search</button>
+    </div>
+    
+    <div class="controls">
+      <button id="toggleBookmarks">Show Bookmarks</button>
+    </div>
+    
+    <div id="list"></div>
+    
+    <div class="pagination" id="pagination">
+      <button id="prevButton" disabled>Previous</button>
+      <button id="nextButton">Next</button>
+    </div>
+  </main>
+  <script src="index.js"></script>
+</body>
+</html>
